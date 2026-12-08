@@ -1,0 +1,49 @@
+{
+  "titulo": "Nome do vídeo",
+  "canal": "Vinicius (tecnologia)",
+  "video": "video/video_mudo.mp4",
+  "audio": [
+    {
+      "id": "mix",
+      "nome": "Mix final (voz + música com ducking + efeitos)",
+      "arquivo": "som_fundo/mix_final.m4a",
+      "volume": 1.0
+    },
+    {
+      "id": "voz",
+      "nome": "Voz tratada",
+      "arquivo": "audio_voz/voz_tratada.m4a",
+      "volume": 1.0,
+      "ligado": false
+    },
+    {
+      "id": "voz_original",
+      "nome": "Voz original (comparar)",
+      "arquivo": "audio_voz/voz_original.m4a",
+      "volume": 1.0,
+      "ligado": false
+    },
+    {
+      "id": "musica",
+      "nome": "Música de fundo",
+      "arquivo": "som_fundo/musica_fundo.mp3",
+      "volume": 0.2,
+      "ligado": false
+    },
+    {
+      "id": "efeitos",
+      "nome": "Efeitos sonoros",
+      "arquivo": "som_fundo/efeitos_sonoros.m4a",
+      "volume": 1.0,
+      "ligado": false
+    }
+  ],
+  "legenda": {
+    "arquivo": "legenda/legenda_youtube.srt",
+    "queimar": false,
+    "estilo": "legenda/estilo.json"
+  },
+  "paleta": "gradiente",
+  "broll": [],
+  "palavras": "broll_revisao/v3/palavras.json"
+}

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "s01",
+    "inicio": 22.9,
+    "duracao": 5.6,
+    "nome": "Callout Keith Ferrazzi",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "callout",
+      "nome": "Keith Ferrazzi",
+      "cargo": "coach de executivos",
+      "quando": 0.3
+    }
+  },
+  {
+    "id": "s02",
+    "inicio": 78.4,
+    "duracao": 7,
+    "nome": "200 agentes de IA",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "numero_gigante",
+      "valor": 200,
+      "legenda": "agentes de IA entrevistados",
+      "quandoValor": "200",
+      "quandoLegenda": "AIs"
+    }
+  },
+  {
+    "id": "s03",
+    "inicio": 96.5,
+    "duracao": 7,
+    "nome": "8 irritações",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "adesivo",
+      "texto": "8 irritações",
+      "subtexto": "em 50 empresas",
+      "quando": "consistently",
+      "cor": "ambar"
+    }
+  },
+  {
+    "id": "s04",
+    "inicio": 131.2,
+    "duracao": 8.6,
+    "nome": "Critério mal definido",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "marcador",
+      "texto": "Critério mal definido",
+      "marca": "Critério",
+      "tipo": "circulo",
+      "quando": "mission",
+      "quandoMarca": "criteria"
+    }
+  },
+  {
+    "id": "s05",
+    "inicio": 148.3,
+    "duracao": 6.8,
+    "nome": "Pergunte ao seu agente",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "zoom_foco",
+      "rotulo": "Pergunte ao seu agente",
+      "quando": "ask",
+      "zoom": 1.25
+    }
+  },
+  {
+    "id": "s06",
+    "inicio": 179.2,
+    "duracao": 9.6,
+    "nome": "Citação Elon Musk",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "citacao",
+      "texto": "Meus amigos me dizem o que é ótimo. Meus melhores amigos me dizem o que é ruim.",
+      "autor": "Elon Musk",
+      "quando": "friends"
+    }
+  },
+  {
+    "id": "s07",
+    "inicio": 248.8,
+    "duracao": 8.8,
+    "nome": "Chat com Skippy",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "balao_chat",
+      "nome_ia": "Skippy",
+      "mensagens": [
+        {
+          "de": "pessoa",
+          "texto": "Seja honesto: como é trabalhar comigo?",
+          "quando": 0.2
+        },
+        {
+          "de": "ia",
+          "texto": "Obrigado por perguntar, Peter.",
+          "quando": "Appreciate"
+        },
+        {
+          "de": "ia",
+          "texto": "Sem açúcar, sem rodeios.",
+          "quando": "sugar"
+        },
+        {
+          "de": "ia",
+          "texto": "1. Instruções fragmentadas",
+          "quando": "fragmented"
+        }
+      ]
+    }
+  },
+  {
+    "id": "s08",
+    "inicio": 272.9,
+    "duracao": 7.3,
+    "nome": "Notificações do Skippy",
+    "origem": "texto/animação",
+    "layout": "cheio",
+    "cena": {
+      "modelo": "notificacoes",
+      "itens": [
+        {
+          "app": "Skippy",
+          "titulo": "Imagem não chegou",
+          "texto": "A imagem que você mandou não existe",
+          "quando": "image",
+          "icone": "chat"
+        },
+        {
+          "app": "Skippy",
+          "titulo": "Anexo quebrado",
+          "texto": "Print chegou como arquivo de texto",
+          "quando": "attachment",
+          "icone": "codigo"
+        }
+      ]
+    }
+  }
+]

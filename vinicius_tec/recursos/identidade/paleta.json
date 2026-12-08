@@ -1,0 +1,121 @@
+{
+  "prioridade": {
+    "padrao": "D_gradiente",
+    "claro": "B_dados_claros",
+    "escuro": "C_terminal_verde",
+    "segunda_opcao": [
+      "A_circuito_clara",
+      "A_circuito_escura"
+    ],
+    "_nota": "Desde 28/11/2026 a Paleta D Gradiente e a padrao dos videos novos (timeline.paleta = 'gradiente'); B e C ficam como opcao e valem para os videos ate o _modelo8."
+  },
+  "B_dados_claros": {
+    "fundo": "#F8FAFC",
+    "titulo": "#0F172A",
+    "texto_secundario": "#64748B",
+    "rotulo_rodape": "#0D9488",
+    "destaque": "#F97316",
+    "cartao_codigo": "#0F172A",
+    "borda_cartao": "#0D9488",
+    "codigo": {
+      "texto": "#E2E8F0",
+      "palavra_chave": "#5EEAD4",
+      "string": "#A7F3D0",
+      "numero_funcao": "#FDBA74"
+    },
+    "pilula": {
+      "borda_texto": "#F97316"
+    }
+  },
+  "C_terminal_verde": {
+    "fundo": "#0D1117",
+    "titulo": "#C9D1D9",
+    "texto_secundario": "#8B949E",
+    "rotulo_rodape": "#3FB950",
+    "destaque": "#58A6FF",
+    "cartao_codigo": "#010409",
+    "borda_cartao": "#3FB950",
+    "codigo": {
+      "texto": "#C9D1D9",
+      "palavra_chave": "#FF7B72",
+      "string": "#A5D6FF",
+      "numero_funcao": "#D2A8FF"
+    },
+    "pilula": {
+      "borda_texto": "#58A6FF"
+    }
+  },
+  "A_circuito_escura": {
+    "fundo": "#0B1020",
+    "cartao": "#0F1629",
+    "texto": "#E2E8F0",
+    "texto_secundario": "#94A3B8",
+    "destaque": "#22D3EE",
+    "destaque_2": "#A78BFA",
+    "enfase": "#FBBF24"
+  },
+  "A_circuito_clara": {
+    "fundo": "#F5F7FF",
+    "cartao": "#FFFFFF",
+    "bloco_codigo": "#EEF2FF",
+    "texto": "#0B1020",
+    "texto_secundario": "#475569",
+    "destaque": "#0891B2",
+    "destaque_2": "#7C3AED",
+    "enfase": "#D97706"
+  },
+  "_origem": "B e C: cores medidas nos pixels de imagens/B_dados_claros.png e imagens/C_terminal_verde.png em 22/10/2026. A: paleta.json original do zip.",
+  "D_gradiente": {
+    "fundos": {
+      "roxo": [
+        "#7B5CF0",
+        "#4338CA"
+      ],
+      "azul": [
+        "#3B6BF5",
+        "#1A2F99"
+      ],
+      "rosa": [
+        "#F6648E",
+        "#A82A58"
+      ],
+      "verde": [
+        "#0F7F6F",
+        "#023F38"
+      ],
+      "laranja": [
+        "#F8A438",
+        "#DD5F27"
+      ],
+      "ambar": [
+        "#FFD98C",
+        "#EE9A30"
+      ]
+    },
+    "destaque_titulo": {
+      "roxo": "#FBB024",
+      "azul": "#FBB024",
+      "rosa": "#FFD166",
+      "verde": "#FBB024",
+      "laranja": "#FFF1C2",
+      "ambar": "#B4370F"
+    },
+    "titulo_sobre_fundo": "#FFFFFF (no ambar: #1C1206)",
+    "cartao": "#F6F0E6",
+    "borda_cartao": "#E6DCCB",
+    "texto_cartao": "#141414",
+    "texto_secundario_cartao": "#6B645A",
+    "acento": "#2B5BE6",
+    "enfase": "#E8722E",
+    "pilula": {
+      "fundo": "#141414",
+      "texto": "#FFFFFF"
+    },
+    "codigo_cartao": "#16161D",
+    "fontes": {
+      "titulo": "Inter Black 900, letter-spacing -3,5%",
+      "rotulo": "Cascadia Code caixa-alta 30 px, letter-spacing 5"
+    },
+    "_origem": "cores medidas no video de referencia (video_estudo/, 28/11/2026) e ajustadas para contraste"
+  }
+}

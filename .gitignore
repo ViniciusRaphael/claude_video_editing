@@ -1,0 +1,73 @@
+# O repositório publica só a estrutura do estúdio: na raiz e em vinicius_tec/ tudo é
+# ignorado, menos o que está listado com "!". Vídeos produzidos ficam só no computador.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CLAUDE.md
+!/requirements.txt
+!/.claude/
+!/vinicius_tec/
+
+/.claude/*
+!/.claude/agents/
+!/.claude/commands/
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/produzir-video/
+
+/vinicius_tec/*
+!/vinicius_tec/_template/
+!/vinicius_tec/recursos/
+!/vinicius_tec/render/
+!/vinicius_tec/viewer/
+!/vinicius_tec/hyperframes/
+!/vinicius_tec/abrir_viewer.bat
+!/vinicius_tec/abrir_hyperframes.bat
+
+# HyperFrames: só a biblioteca usada pelo gerador (as composições são geradas por vídeo)
+/vinicius_tec/hyperframes/*
+!/vinicius_tec/hyperframes/_lib/
+
+# Material de terceiros, pesquisa e histórico interno
+/vinicius_tec/recursos/dados_nicho/
+/vinicius_tec/recursos/tmp*/
+/vinicius_tec/recursos/documentos/terceiros/*
+!/vinicius_tec/recursos/documentos/terceiros/README.md
+/vinicius_tec/recursos/documentos/cache_pesquisa/
+/vinicius_tec/recursos/documentos/planejamento.md
+/vinicius_tec/recursos/documentos/padroes/arquivo/
+/vinicius_tec/recursos/documentos/padroes/exemplos/react_modelo11_quadros.jpg
+/vinicius_tec/recursos/documentos/padroes/exemplos/short_palestra_vertical_h01.png
+/vinicius_tec/recursos/documentos/thumbnails_referencias/*
+!/vinicius_tec/recursos/documentos/thumbnails_referencias/aprovadas/
+/vinicius_tec/recursos/scripts_tratamento_video/miniatura/exemplos/
+
+# Dependências e gerados
+node_modules/
+__pycache__/
+*.pyc
+*.bak
+*.log
+validacao.json
+cb.rnnn.tmp
+
+# Mídia (grande, gerada ou bruta)
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.m4a
+*.mp3
+*.ogg
+*.zip
+# Exceção: efeitos sonoros sintetizados pelo próprio estúdio
+!/vinicius_tec/recursos/sons/sfx/*.wav
+
+# Segredos, sistema e editor
+*.local.md
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini

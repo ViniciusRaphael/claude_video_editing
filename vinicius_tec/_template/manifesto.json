@@ -1,0 +1,28 @@
+{
+  "video_id": "",
+  "slug": "",
+  "criado_em": "",
+  "briefing": {
+    "tema": "",
+    "publico": "",
+    "tom": "",
+    "duracao_alvo_min": 0,
+    "objetivo": "",
+    "palavras_chave": [],
+    "observacoes": ""
+  },
+  "padroes": { "lufs_alvo": -14, "true_peak_max_dbtp": -1.5, "broll_cobertura_min_pct": 20, "broll_intervalo_max_s": 90 },
+  "arquivos": { "bruto": "video/original/" },
+  "etapas": {
+    "audio":        { "status": "pending", "saida": [], "notas": "" },
+    "transcricao":  { "status": "pending", "saida": [], "notas": "" },
+    "cortes":       { "status": "pending", "saida": [], "notas": "", "aprovado_humano": false },
+    "broll":        { "status": "pending", "saida": [], "notas": "" },
+    "seo":          { "status": "pending", "saida": [], "notas": "" },
+    "thumbnail":    { "status": "pending", "saida": [], "notas": "" },
+    "qa":           { "status": "pending", "saida": [], "notas": "", "aprovado_humano": false }
+  },
+  "hashes": {},
+  "metricas": { "custo_por_etapa": {}, "retrabalhos": {} },
+  "historico": []
+}

@@ -1,0 +1,7 @@
+{
+  "canal": "Vinicius (Tecnologia e Inovação)",
+  "legendas": {
+    "fonte": "Roboto",
+    "observacao": "Fonte padrão das legendas do vídeo. Instalar a Roboto no sistema antes de gerar o .ass/.srt estilizado ou abrir o projeto no CapCut."
+  }
+}

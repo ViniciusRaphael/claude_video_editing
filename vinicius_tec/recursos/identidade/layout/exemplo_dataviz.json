@@ -1,0 +1,73 @@
+{
+  "_modelo": "dataviz",
+  "_descricao": "Grafico que ilustra a fala. Os valores vem so da fala (nunca invente numero). Um destaque por cena. Cada item entra 0,2 s depois do anterior, a partir da palavra 'quando'.",
+  "_campos": {
+    "tipo": "'barras' (comparacao; eixo em zero), 'funil' (etapas que diminuem), 'linha' (evolucao ou linha do tempo; escala min-max)",
+    "titulo": "titulo grande e curto",
+    "itens": "[{rotulo, valor}] em ordem; valor numerico; itens sem valor numerico nao sao desenhados",
+    "destaque": "indice (base 0) do item principal: fica em destaque (acento). -1 ou ausente: nenhum",
+    "tema": "'escuro' ou 'claro' (padrao 'escuro'; 'verde' e alias de 'escuro')",
+    "quando": "palavra-gatilho da fala em que o grafico comeca",
+    "rotulo": "chip opcional no topo (ex.: 'ANALISE DE DADOS')"
+  },
+  "exemplos": [
+    {
+      "id": "exemplo_funil",
+      "inicio": 120.0,
+      "duracao": 8.0,
+      "nome": "Funil de vagas",
+      "cena": {
+        "modelo": "dataviz",
+        "tipo": "funil",
+        "titulo": "Do pedido à contratação",
+        "itens": [
+          { "rotulo": "Vagas", "valor": 500 },
+          { "rotulo": "Nãos", "valor": 200 },
+          { "rotulo": "Entrevistas", "valor": 4 }
+        ],
+        "destaque": 2,
+        "tema": "escuro",
+        "quando": "quinhentas"
+      }
+    },
+    {
+      "id": "exemplo_barras",
+      "inicio": 140.0,
+      "duracao": 8.0,
+      "nome": "Barras de tempo de resposta",
+      "cena": {
+        "modelo": "dataviz",
+        "tipo": "barras",
+        "titulo": "Tempo médio de resposta",
+        "itens": [
+          { "rotulo": "Pedido", "valor": 120 },
+          { "rotulo": "Triagem", "valor": 45 },
+          { "rotulo": "Entrevista", "valor": 12 }
+        ],
+        "destaque": 2,
+        "tema": "claro",
+        "quando": "media"
+      }
+    },
+    {
+      "id": "exemplo_linha",
+      "inicio": 160.0,
+      "duracao": 8.0,
+      "nome": "Linha de evolucao",
+      "cena": {
+        "modelo": "dataviz",
+        "tipo": "linha",
+        "titulo": "Evolução da vaga",
+        "itens": [
+          { "rotulo": "2020", "valor": 3 },
+          { "rotulo": "2021", "valor": 7 },
+          { "rotulo": "2022", "valor": 12 },
+          { "rotulo": "2023", "valor": 20 }
+        ],
+        "destaque": 3,
+        "tema": "escuro",
+        "quando": "evolucao"
+      }
+    }
+  ]
+}

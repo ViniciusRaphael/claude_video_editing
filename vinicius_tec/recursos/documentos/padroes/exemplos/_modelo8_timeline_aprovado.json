@@ -1,0 +1,1573 @@
+{
+ "titulo": "Modelo 8",
+ "canal": "Vinicius (tecnologia)",
+ "video": "video/video_zoom.mp4",
+ "audio": [
+  {
+   "id": "mix",
+   "nome": "Mix final (voz + música com ducking + efeitos)",
+   "arquivo": "som_fundo/mix_final.m4a",
+   "volume": 1.0
+  },
+  {
+   "id": "voz",
+   "nome": "Voz tratada",
+   "arquivo": "audio_voz/voz_tratada.m4a",
+   "volume": 1.0,
+   "ligado": false
+  },
+  {
+   "id": "voz_original",
+   "nome": "Voz original (comparar)",
+   "arquivo": "audio_voz/voz_original.m4a",
+   "volume": 1.0,
+   "ligado": false
+  },
+  {
+   "id": "musica",
+   "nome": "Música de fundo",
+   "arquivo": "som_fundo/musica_fundo.mp3",
+   "volume": 0.2,
+   "ligado": false
+  },
+  {
+   "id": "efeitos",
+   "nome": "Efeitos sonoros",
+   "arquivo": "som_fundo/efeitos_sonoros.m4a",
+   "volume": 1.0,
+   "ligado": false
+  }
+ ],
+ "legenda": {
+  "arquivo": "legenda/legenda_youtube.srt",
+  "queimar": false,
+  "estilo": "legenda/estilo.json"
+ },
+ "broll": [
+  {
+   "id": "g01",
+   "inicio": 5.74,
+   "duracao": 4.26,
+   "nome": "g01",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "O ALARMISMO",
+    "linhas": [
+     {
+      "texto": "o fim dos tempos"
+     },
+     {
+      "texto": "vai acabar com o emprego"
+     }
+    ],
+    "destaque": "emprego",
+    "quando": "fim",
+    "fundo": "transparente"
+   },
+   "motivo": "gancho: frase-chave cinética sobre a câmera"
+  },
+  {
+   "id": "s02",
+   "inicio": 12.18,
+   "duracao": 11.22,
+   "nome": "s02",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "roxo",
+    "rotulo": "TOM ALARMISTA",
+    "titulo": "Tom alarmístico",
+    "marca": "x",
+    "itens": [
+     {
+      "texto": "mais problema do que soluções",
+      "quando": "problema"
+     },
+     {
+      "texto": "não é totalmente verdade",
+      "quando": "totalmente"
+     },
+     {
+      "texto": "gerar cliques e vender cursos",
+      "quando": "cliques"
+     }
+    ]
+   },
+   "motivo": "o que ele critica: ✗ por item"
+  },
+  {
+   "id": "d03",
+   "inicio": 26.8,
+   "duracao": 7.0,
+   "nome": "d03",
+   "origem": "texto/animação",
+   "layout": "cartao_cam",
+   "cena": {
+    "modelo": "contador",
+    "fundo": "azul",
+    "valor": 15,
+    "sufixo": " anos",
+    "quandoValor": "15",
+    "legenda": "trabalhando no mercado"
+   },
+   "motivo": "número da fala ao lado do rosto",
+   "lado": "dir"
+  },
+  {
+   "id": "d03b",
+   "inicio": 36.02,
+   "duracao": 13.8,
+   "nome": "d03b",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "linha_tempo",
+    "fundo": "azul",
+    "rotulo": "MINHA TRAJETÓRIA",
+    "titulo": "Da empresa sem internet à IA",
+    "marcos": [
+     {
+      "rotulo": "Antes",
+      "texto": "Só o site da empresa",
+      "quando": "podia"
+     },
+     {
+      "rotulo": "Depois",
+      "texto": "Empresa de tecnologia",
+      "quando": "tecnologia"
+     },
+     {
+      "rotulo": "Agora",
+      "texto": "Inteligência artificial",
+      "quando": "agora"
+     }
+    ],
+    "destaque": 2
+   },
+   "motivo": "sequência no tempo (substitui o 3D d03)"
+  },
+  {
+   "id": "c04",
+   "inicio": 53.48,
+   "duracao": 4.12,
+   "nome": "c04",
+   "origem": "texto/animação",
+   "layout": "split",
+   "cena": {
+    "modelo": "icones",
+    "fundo": "azul",
+    "rotulo": "HOJE, COM IA",
+    "titulo": "Aumentar",
+    "itens": [
+     {
+      "texto": "velocidade da entrega",
+      "quando": "velocidade",
+      "icone": "foguete"
+     },
+     {
+      "texto": "escopo do serviço",
+      "quando": "escopo",
+      "icone": "grafico"
+     }
+    ],
+    "destaque": 1
+   },
+   "motivo": "dois ganhos citados"
+  },
+  {
+   "id": "i01",
+   "inicio": 57.6,
+   "duracao": 5.9,
+   "nome": "inscricao",
+   "origem": "sobreposição (animação)",
+   "sobreposicao": true,
+   "cena": {
+    "modelo": "inscricao",
+    "quando": "inscreve",
+    "quandoSino": "sininho",
+    "texto": "INSCREVER-SE",
+    "textoInscrito": "INSCRITO"
+   },
+   "motivo": "pedido de inscrição (mantido)"
+  },
+  {
+   "id": "v05",
+   "inicio": 67.4,
+   "duracao": 6.0,
+   "nome": "pressao_mercado",
+   "origem": "vídeo livre (Pexels)",
+   "arquivo": "broll_stock/clipes/v05.mp4",
+   "clipe": "broll_stock/clipes/v05.mp4",
+   "pexels": "6189268",
+   "cena": {
+    "modelo": "video",
+    "texto": "",
+    "fundo": "rosa"
+   },
+   "motivo": "pressão do mercado (situação real)"
+  },
+  {
+   "id": "f06",
+   "inicio": 78.58,
+   "duracao": 9.42,
+   "nome": "f06",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "A CRÍTICA",
+    "linhas": [
+     {
+      "texto": "mais burras?"
+     },
+     {
+      "texto": "não acho que seja verdade"
+     }
+    ],
+    "destaque": "verdade",
+    "quando": "burras",
+    "fundo": "transparente"
+   },
+   "motivo": "opinião curta sobre a câmera"
+  },
+  {
+   "id": "t_ferramenta",
+   "inicio": 89.7,
+   "duracao": 20.0,
+   "nome": "t_ferramenta",
+   "origem": "3D (Motion Reel)",
+   "layout": "cheio",
+   "clipe": "broll_revisao/v3/clipes/t_ferramenta_3d.mp4",
+   "cena": {
+    "modelo": "frase",
+    "rotulo": "3D",
+    "linhas": [
+     {
+      "texto": "A IA é uma ferramenta: martelo, carro, avião, bicicleta e ca",
+      "estilo": "normal"
+     }
+    ],
+    "fundo": "verde"
+   },
+   "motivo": "3D guia: ferramentas entram na palavra"
+  },
+  {
+   "id": "f08",
+   "inicio": 109.7,
+   "duracao": 7.7,
+   "nome": "f08",
+   "origem": "texto/animação",
+   "layout": "cartao_cam",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "fundo": "verde",
+    "rotulo": "O VALOR",
+    "frase": "o valor da ferramenta e da forma como você usa",
+    "destaque": "usa",
+    "quando": "valor"
+   },
+   "motivo": "frase-chave com a webcam em cartão",
+   "lado": "esq"
+  },
+  {
+   "id": "b07",
+   "inicio": 117.4,
+   "duracao": 8.0,
+   "nome": "b07",
+   "origem": "texto/animação",
+   "layout": "split",
+   "cena": {
+    "modelo": "comparacao",
+    "fundo": "verde",
+    "rotulo": "O QUE MUDOU",
+    "titulo": "A IA faz o que outras não faziam",
+    "esquerda": {
+     "titulo": "Outras ferramentas",
+     "quando": 0.3,
+     "itens": [
+      {
+       "texto": "não conseguiam",
+       "quando": "conseguiam"
+      }
+     ]
+    },
+    "direita": {
+     "titulo": "Inteligência artificial",
+     "quando": "amplitude",
+     "itens": [
+      {
+       "texto": "amplitude de informação",
+       "quando": "informação"
+      },
+      {
+       "texto": "capacidade de entrega",
+       "quando": "entrega"
+      }
+     ]
+    },
+    "vencedor": "direita",
+    "quandoVencedor": "entrega"
+   },
+   "motivo": "comparação explícita na fala"
+  },
+  {
+   "id": "b07b",
+   "inicio": 125.4,
+   "duracao": 13.6,
+   "nome": "b07b",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "verde",
+    "rotulo": "BOM USO DA IA",
+    "itens": [
+     {
+      "texto": "forma criativa",
+      "quando": "criativa"
+     },
+     {
+      "texto": "forma inteligente",
+      "quando": "inteligente"
+     },
+     {
+      "texto": "ampliar a capacidade de entrega",
+      "quando": "ampliar"
+     }
+    ],
+    "destaque": 2
+   },
+   "motivo": "conselho em lista"
+  },
+  {
+   "id": "b08",
+   "inicio": 139.0,
+   "duracao": 15.12,
+   "nome": "b08",
+   "origem": "texto/animação",
+   "layout": "split_dir",
+   "cena": {
+    "modelo": "comparacao",
+    "fundo": "roxo",
+    "rotulo": "CÓDIGO",
+    "titulo": "Onde está o valor",
+    "esquerda": {
+     "titulo": "Escrever código",
+     "quando": "código",
+     "itens": [
+      {
+       "texto": "virou commodity",
+       "quando": "comod"
+      }
+     ]
+    },
+    "direita": {
+     "titulo": "Produto final",
+     "quando": "produzir",
+     "itens": [
+      {
+       "texto": "cliente satisfeito",
+       "quando": "cliente"
+      }
+     ]
+    },
+    "vencedor": "direita",
+    "quandoVencedor": "cliente"
+   },
+   "motivo": "comparação código x produto"
+  },
+  {
+   "id": "f09",
+   "inicio": 154.12,
+   "duracao": 8.28,
+   "nome": "f09",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "A LINGUAGEM",
+    "linhas": [
+     {
+      "texto": "qualquer linguagem"
+     },
+     {
+      "texto": "sabendo ou não"
+     }
+    ],
+    "destaque": "qualquer",
+    "quando": "forma",
+    "fundo": "transparente"
+   },
+   "motivo": "frase-chave sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "v10",
+   "inicio": 162.4,
+   "duracao": 8.0,
+   "nome": "codigo_tela",
+   "origem": "vídeo livre (Pexels)",
+   "arquivo": "broll_stock/clipes/v10.mp4",
+   "clipe": "broll_stock/clipes/v10.mp4",
+   "pexels": "11274330",
+   "cena": {
+    "modelo": "video",
+    "texto": "",
+    "fundo": "roxo"
+   },
+   "motivo": "lógica de programação (tela de código)"
+  },
+  {
+   "id": "f10",
+   "inicio": 170.4,
+   "duracao": 9.3,
+   "nome": "f10",
+   "origem": "texto/animação",
+   "layout": "split",
+   "cena": {
+    "modelo": "frase",
+    "fundo": "roxo",
+    "rotulo": "LÓGICA",
+    "linhas": [
+     {
+      "texto": "evitar que a IA crie problemas",
+      "estilo": "normal",
+      "quando": "problemas"
+     },
+     {
+      "texto": "a linguagem já não é tão importante",
+      "estilo": "destaque",
+      "quando": "importante"
+     }
+    ]
+   },
+   "motivo": "duas ideias com a webcam à esquerda"
+  },
+  {
+   "id": "f11",
+   "inicio": 179.7,
+   "duracao": 9.3,
+   "nome": "f11",
+   "origem": "texto/animação",
+   "layout": "pip",
+   "cena": {
+    "modelo": "icones",
+    "fundo": "roxo",
+    "rotulo": "FAZ SENTIDO APRENDER?",
+    "titulo": "O conhecimento é seu",
+    "itens": [
+     {
+      "texto": "é seu",
+      "quando": "conhecimento",
+      "icone": "cerebro"
+     },
+     {
+      "texto": "fica com você",
+      "quando": "ficar",
+      "icone": "pessoa"
+     },
+     {
+      "texto": "pode ser ampliado",
+      "quando": "ampliado",
+      "icone": "foguete"
+     }
+    ],
+    "destaque": 2
+   },
+   "motivo": "três ideias como ícones",
+   "pip_pos": "inf_esq"
+  },
+  {
+   "id": "b09",
+   "inicio": 192.7,
+   "duracao": 10.3,
+   "nome": "b09",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "comparacao",
+    "fundo": "roxo",
+    "rotulo": "ESPECIALIZAR?",
+    "titulo": "Talvez não",
+    "esquerda": {
+     "titulo": "Especialista",
+     "quando": "especialista",
+     "itens": [
+      {
+       "texto": "Python",
+       "quando": "Python"
+      },
+      {
+       "texto": "React",
+       "quando": "React"
+      }
+     ]
+    },
+    "direita": {
+     "titulo": "Criatividade",
+     "quando": "capacitadas",
+     "itens": [
+      {
+       "texto": "entregando com qualidade",
+       "quando": "entregando"
+      }
+     ]
+    },
+    "vencedor": "direita",
+    "quandoVencedor": "produtos"
+   },
+   "motivo": "especialista x criatividade"
+  },
+  {
+   "id": "f11b",
+   "inicio": 208.24,
+   "duracao": 3.16,
+   "nome": "f11b",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "A LINGUAGEM",
+    "linhas": [
+     {
+      "texto": "só um mecanismo"
+     },
+     {
+      "texto": "para chegar no resultado"
+     }
+    ],
+    "destaque": "resultado",
+    "quando": "mecanismo",
+    "fundo": "transparente"
+   },
+   "motivo": "frase-chave sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "t_pipeline",
+   "inicio": 211.4,
+   "duracao": 17.6,
+   "nome": "t_pipeline",
+   "origem": "3D (Motion Reel)",
+   "layout": "cheio",
+   "clipe": "broll_revisao/v3/clipes/t_pipeline_3d.mp4",
+   "cena": {
+    "modelo": "frase",
+    "rotulo": "3D",
+    "linhas": [
+     {
+      "texto": "Pipeline de dados: só a análise acesa com o analista; em 'an",
+      "estilo": "normal"
+     }
+    ],
+    "fundo": "ambar"
+   },
+   "motivo": "3D guia: escopo do pipeline se amplia"
+  },
+  {
+   "id": "f12",
+   "inicio": 229.0,
+   "duracao": 8.46,
+   "nome": "f12",
+   "origem": "texto/animação",
+   "layout": "split_dir",
+   "cena": {
+    "modelo": "frase",
+    "fundo": "ambar",
+    "rotulo": "QUEM VAI ARGUMENTAR",
+    "linhas": [
+     {
+      "texto": "capacitado mesmo usando a IA?",
+      "estilo": "normal",
+      "quando": "capacitado"
+     },
+     {
+      "texto": "Sim.",
+      "estilo": "destaque",
+      "quando": "Sim"
+     }
+    ]
+   },
+   "motivo": "pergunta e resposta"
+  },
+  {
+   "id": "s12",
+   "inicio": 239.78,
+   "duracao": 7.22,
+   "nome": "s12",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "icones",
+    "fundo": "ambar",
+    "rotulo": "ANALOGIA",
+    "titulo": "Ninguém fala isso do motorista",
+    "itens": [
+     {
+      "texto": "o motorista usa o carro",
+      "quando": 0.2,
+      "icone": "carro"
+     },
+     {
+      "texto": "a pé todo dia",
+      "quando": "andando",
+      "icone": "pessoa"
+     },
+     {
+      "texto": "o profissional usa a IA",
+      "quando": "profissional",
+      "icone": "robo"
+     }
+    ],
+    "destaque": 2
+   },
+   "motivo": "objetos da analogia"
+  },
+  {
+   "id": "f13",
+   "inicio": 252.38,
+   "duracao": 4.62,
+   "nome": "f13",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "COM CONSCIÊNCIA",
+    "linhas": [
+     {
+      "texto": "de forma consciente"
+     },
+     {
+      "texto": "sabendo quais são os riscos"
+     }
+    ],
+    "destaque": "riscos",
+    "quando": "consciente",
+    "fundo": "transparente"
+   },
+   "motivo": "tese do capítulo sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "b13",
+   "inicio": 258.6,
+   "duracao": 12.8,
+   "nome": "b13",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "rosa",
+    "rotulo": "OS RISCOS",
+    "marca": "x",
+    "itens": [
+     {
+      "texto": "dependência",
+      "quando": "dependência"
+     },
+     {
+      "texto": "não fazer mais nada sozinho",
+      "quando": "sozinho"
+     },
+     {
+      "texto": "se tornar preguiçoso",
+      "quando": "preguiçoso"
+     }
+    ]
+   },
+   "motivo": "o que não fazer: ✗"
+  },
+  {
+   "id": "f14",
+   "inicio": 276.7,
+   "duracao": 10.3,
+   "nome": "f14",
+   "origem": "texto/animação",
+   "layout": "cartao_cam",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "fundo": "rosa",
+    "rotulo": "O LIMITE",
+    "linhas": [
+     {
+      "texto": "potencializar o que você faz"
+     },
+     {
+      "texto": "ou você se torna obsoleto"
+     }
+    ],
+    "destaque": "obsoleto",
+    "quando": "potencializar"
+   },
+   "motivo": "frase-chave ao lado da webcam",
+   "lado": "dir"
+  },
+  {
+   "id": "b14",
+   "inicio": 289.94,
+   "duracao": 10.46,
+   "nome": "b14",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "icones",
+    "fundo": "azul",
+    "rotulo": "O QUE A IA NÃO FAZ",
+    "titulo": "O valor do profissional",
+    "itens": [
+     {
+      "texto": "o que a IA não consegue fazer",
+      "quando": "consegue",
+      "icone": "x"
+     },
+     {
+      "texto": "pensamento crítico",
+      "quando": "crítico",
+      "icone": "cerebro"
+     },
+     {
+      "texto": "aprofundamento",
+      "quando": "aprofundamento",
+      "icone": "grafico"
+     }
+    ],
+    "destaque": 0
+   },
+   "motivo": "três habilidades citadas"
+  },
+  {
+   "id": "f15",
+   "inicio": 301.92,
+   "duracao": 8.82,
+   "nome": "f15",
+   "origem": "texto/animação",
+   "layout": "pip",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "azul",
+    "rotulo": "COM CONHECIMENTO",
+    "itens": [
+     {
+      "texto": "escrever coisas melhores",
+      "quando": "escrever"
+     },
+     {
+      "texto": "se comunicar melhor com a IA",
+      "quando": "comunicar"
+     },
+     {
+      "texto": "pegar os erros dela",
+      "quando": "erros"
+     }
+    ],
+    "destaque": 2
+   },
+   "motivo": "ganhos em lista",
+   "pip_pos": "sup_esq"
+  },
+  {
+   "id": "f16",
+   "inicio": 315.02,
+   "duracao": 7.38,
+   "nome": "f16",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "linha_tempo",
+    "rotulo": "SEM CONHECIMENTO",
+    "marcos": [
+     {
+      "rotulo": "IA",
+      "texto": "algo levemente errado",
+      "quando": "levemente"
+     },
+     {
+      "rotulo": "Você",
+      "texto": "passa adiante",
+      "quando": "adiante"
+     },
+     {
+      "rotulo": "Resultado",
+      "texto": "seu serviço em jogo",
+      "quando": "jogo"
+     }
+    ],
+    "destaque": 2,
+    "fundo": "transparente"
+   },
+   "motivo": "sequência de consequências sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "v15",
+   "inicio": 322.4,
+   "duracao": 8.0,
+   "nome": "revisar",
+   "origem": "vídeo livre (Pexels)",
+   "arquivo": "broll_stock/clipes/v15.mp4",
+   "clipe": "broll_stock/clipes/v15.mp4",
+   "pexels": "7792232",
+   "cena": {
+    "modelo": "video",
+    "texto": "",
+    "fundo": "azul"
+   },
+   "motivo": "responsabilidade de revisar"
+  },
+  {
+   "id": "f17",
+   "inicio": 332.24,
+   "duracao": 8.36,
+   "nome": "f17",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "fundo": "laranja",
+    "rotulo": "O MERCADO PEDE",
+    "linhas": [
+     {
+      "texto": "o mercado de trabalho está pedindo"
+     },
+     {
+      "texto": "como utilizar a IA"
+     },
+     {
+      "texto": "como otimizar os custos"
+     }
+    ],
+    "destaque": "custos",
+    "quando": "mercado"
+   },
+   "motivo": "o que o mercado pede"
+  },
+  {
+   "id": "c17b",
+   "inicio": 343.46,
+   "duracao": 9.34,
+   "nome": "c17b",
+   "origem": "texto/animação",
+   "layout": "cartao_cam",
+   "cena": {
+    "modelo": "linha_tempo",
+    "fundo": "laranja",
+    "rotulo": "CRÉDITOS PARA USAR",
+    "marcos": [
+     {
+      "rotulo": "5 horas",
+      "texto": "créditos",
+      "quando": "horas"
+     },
+     {
+      "rotulo": "1 dia",
+      "texto": "créditos",
+      "quando": "dia"
+     },
+     {
+      "rotulo": "1 semana",
+      "texto": "créditos",
+      "quando": "semana"
+     }
+    ],
+    "destaque": 0
+   },
+   "motivo": "janelas de crédito citadas",
+   "lado": "esq"
+  },
+  {
+   "id": "t_tokens",
+   "inicio": 352.8,
+   "duracao": 19.1,
+   "nome": "t_tokens",
+   "origem": "3D (Motion Reel)",
+   "layout": "cheio",
+   "clipe": "broll_revisao/v3/clipes/t_tokens_3d.mp4",
+   "cena": {
+    "modelo": "frase",
+    "rotulo": "3D",
+    "linhas": [
+     {
+      "texto": "Tokens: 'inteligência' se parte em intel/ig/ência, os tokens",
+      "estilo": "normal"
+     }
+    ],
+    "fundo": "laranja"
+   },
+   "motivo": "3D guia: palavra vira tokens e moedas"
+  },
+  {
+   "id": "s17",
+   "inicio": 376.04,
+   "duracao": 8.22,
+   "nome": "s17",
+   "origem": "texto/animação",
+   "layout": "split_dir",
+   "cena": {
+    "modelo": "comparacao",
+    "fundo": "laranja",
+    "rotulo": "O MERCADO PRECISA",
+    "titulo": "Não apenas usar",
+    "esquerda": {
+     "titulo": "Só usar a IA",
+     "quando": "apenas",
+     "itens": [
+      {
+       "texto": "queimar token",
+       "quando": "usar"
+      }
+     ]
+    },
+    "direita": {
+     "titulo": "Forma eficiente",
+     "quando": "eficiente",
+     "itens": [
+      {
+       "texto": "pouco custosa",
+       "quando": "custosa"
+      }
+     ]
+    },
+    "vencedor": "direita",
+    "quandoVencedor": "custosa"
+   },
+   "motivo": "comparação usar x usar bem"
+  },
+  {
+   "id": "f18",
+   "inicio": 387.34,
+   "duracao": 3.6,
+   "nome": "f18",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "BARATO?",
+    "frase": "o termo barato é relativo",
+    "destaque": "relativo",
+    "quando": "termo",
+    "fundo": "transparente"
+   },
+   "motivo": "ressalva curta sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "f19",
+   "inicio": 392.34,
+   "duracao": 9.06,
+   "nome": "f19",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "icones",
+    "fundo": "laranja",
+    "rotulo": "PROFISSIONAL VALIOSO",
+    "titulo": "Mais entrega, menos custo",
+    "itens": [
+     {
+      "texto": "capacidade de entrega",
+      "quando": "capacidade",
+      "icone": "grafico"
+     },
+     {
+      "texto": "mínimo de custo",
+      "quando": "mínimo",
+      "icone": "moeda"
+     },
+     {
+      "texto": "especialmente valioso",
+      "quando": "valioso",
+      "icone": "pessoa"
+     }
+    ],
+    "destaque": 1
+   },
+   "motivo": "equação entrega x custo",
+   "transicao": "corte"
+  },
+  {
+   "id": "f20",
+   "inicio": 406.16,
+   "duracao": 6.24,
+   "nome": "f20",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "lista_check",
+    "rotulo": "NO MEU DIA",
+    "itens": [
+     {
+      "texto": "entregar muito mais coisas",
+      "quando": "entregar"
+     },
+     {
+      "texto": "revisar mais coisas",
+      "quando": "revisar"
+     },
+     {
+      "texto": "documentar mais coisas",
+      "quando": "documentar"
+     }
+    ],
+    "fundo": "transparente"
+   },
+   "motivo": "lista da rotina sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "d18",
+   "inicio": 412.4,
+   "duracao": 12.0,
+   "nome": "d18",
+   "origem": "3D (Motion Reel)",
+   "layout": "cheio",
+   "clipe": "broll_revisao/v3/clipes/d18_3d.mp4",
+   "cena": {
+    "modelo": "frase",
+    "rotulo": "3D",
+    "linhas": [
+     {
+      "texto": "d18",
+      "estilo": "normal"
+     }
+    ],
+    "fundo": "laranja"
+   },
+   "motivo": "3D guia: 1 ou 2 atividades vs 4 ou 5"
+  },
+  {
+   "id": "f21",
+   "inicio": 424.4,
+   "duracao": 7.6,
+   "nome": "f21",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "icones",
+    "rotulo": "MAIS RÁPIDO",
+    "itens": [
+     {
+      "texto": "código",
+      "quando": "código",
+      "icone": "codigo"
+     },
+     {
+      "texto": "comunicação",
+      "quando": "comunicação",
+      "icone": "chat"
+     },
+     {
+      "texto": "interpretação",
+      "quando": "interpretação",
+      "icone": "cerebro"
+     }
+    ],
+    "destaque": 2,
+    "fundo": "transparente"
+   },
+   "motivo": "objetos citados sobre a câmera"
+  },
+  {
+   "id": "f22",
+   "inicio": 435.76,
+   "duracao": 7.84,
+   "nome": "f22",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "verde",
+    "rotulo": "AO INVÉS DE",
+    "marca": "x",
+    "itens": [
+     {
+      "texto": "se assustar",
+      "quando": "assustar"
+     },
+     {
+      "texto": "fechar a cabeça para a IA",
+      "quando": "fechar"
+     },
+     {
+      "texto": "vou para o campo agora",
+      "quando": "campo"
+     }
+    ]
+   },
+   "motivo": "o que não fazer: ✗",
+   "transicao": "corte"
+  },
+  {
+   "id": "v19",
+   "inicio": 443.6,
+   "duracao": 8.0,
+   "nome": "codando_madrugada",
+   "origem": "vídeo livre (Pexels)",
+   "arquivo": "broll_stock/clipes/v19.mp4",
+   "clipe": "broll_stock/clipes/v19.mp4",
+   "pexels": "13522186",
+   "cena": {
+    "modelo": "video",
+    "texto": "",
+    "fundo": "verde"
+   },
+   "motivo": "codando de madrugada"
+  },
+  {
+   "id": "f23",
+   "inicio": 451.6,
+   "duracao": 7.9,
+   "nome": "f23",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "SE TRANSFORME",
+    "linhas": [
+     {
+      "texto": "a sua performance"
+     },
+     {
+      "texto": "inclusive de aprendizado"
+     }
+    ],
+    "destaque": "aprendizado",
+    "quando": "performance",
+    "fundo": "transparente"
+   },
+   "motivo": "frase-chave sobre a câmera"
+  },
+  {
+   "id": "f23b",
+   "inicio": 459.5,
+   "duracao": 8.9,
+   "nome": "f23b",
+   "origem": "texto/animação",
+   "layout": "split",
+   "cena": {
+    "modelo": "icones",
+    "fundo": "verde",
+    "rotulo": "MUITAS COISAS",
+    "itens": [
+     {
+      "texto": "criativa",
+      "quando": "criativa",
+      "icone": "lampada"
+     },
+     {
+      "texto": "educacional",
+      "quando": "educacional",
+      "icone": "cerebro"
+     },
+     {
+      "texto": "economia",
+      "quando": "economia",
+      "icone": "moeda"
+     }
+    ]
+   },
+   "motivo": "áreas citadas",
+   "transicao": "corte"
+  },
+  {
+   "id": "f24",
+   "inicio": 472.12,
+   "duracao": 7.1,
+   "nome": "f24",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "prompt",
+    "fundo": "verde",
+    "rotulo": "PEÇA A FONTE",
+    "titulo": "Dúvidas nas respostas",
+    "prompt": {
+     "texto": "pedir por fonte",
+     "quando": "responde",
+     "destaque": [
+      "fonte"
+     ]
+    },
+    "resposta": {
+     "texto": "pesquisar um pouco mais a fundo",
+     "quando": "pesquisar"
+    }
+   },
+   "motivo": "ele fala de pedir algo à IA"
+  },
+  {
+   "id": "b20",
+   "inicio": 479.22,
+   "duracao": 6.38,
+   "nome": "b20",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "frase",
+    "rotulo": "A IA SE TORNA",
+    "linhas": [
+     {
+      "texto": "um hub",
+      "estilo": "normal",
+      "quando": "hub"
+     },
+     {
+      "texto": "um catalisador",
+      "estilo": "destaque",
+      "quando": "catalisador"
+     }
+    ],
+    "fundo": "transparente"
+   },
+   "motivo": "metáfora curta sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "v06",
+   "inicio": 485.6,
+   "duracao": 8.0,
+   "nome": "bicicleta",
+   "origem": "vídeo livre (Pexels)",
+   "arquivo": "broll_stock/clipes/v06.mp4",
+   "clipe": "broll_stock/clipes/v06.mp4",
+   "pexels": "12076839",
+   "cena": {
+    "modelo": "video",
+    "texto": "",
+    "fundo": "verde"
+   },
+   "motivo": "produto sobre atividade física"
+  },
+  {
+   "id": "f25",
+   "inicio": 493.6,
+   "duracao": 7.0,
+   "nome": "f25",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "frase",
+    "rotulo": "NO CANAL",
+    "linhas": [
+     {
+      "texto": "no canal já tem",
+      "estilo": "normal",
+      "quando": "canal"
+     },
+     {
+      "texto": "uns 4 ou 5 vídeos",
+      "estilo": "destaque",
+      "quando": "uns"
+     }
+    ],
+    "fundo": "transparente"
+   },
+   "motivo": "número da fala sobre a câmera"
+  },
+  {
+   "id": "f26",
+   "inicio": 500.6,
+   "duracao": 7.0,
+   "nome": "f26",
+   "origem": "texto/animação",
+   "layout": "split",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "fundo": "rosa",
+    "rotulo": "O OUTRO LADO",
+    "linhas": [
+     {
+      "texto": "mas ao mesmo tempo"
+     },
+     {
+      "texto": "algumas oportunidades surgem"
+     }
+    ],
+    "destaque": "oportunidades",
+    "quando": "mesmo"
+   },
+   "motivo": "virada do capítulo",
+   "transicao": "corte"
+  },
+  {
+   "id": "s21",
+   "inicio": 509.42,
+   "duracao": 13.96,
+   "nome": "s21",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "comparacao",
+    "fundo": "rosa",
+    "rotulo": "EDITORES DE VÍDEO",
+    "esquerda": {
+     "titulo": "Editores medianos",
+     "quando": "medianos",
+     "itens": [
+      {
+       "texto": "não conseguem bater a IA",
+       "quando": "bater"
+      }
+     ]
+    },
+    "direita": {
+     "titulo": "Trabalhos mais qualificados",
+     "quando": "qualificados",
+     "itens": [
+      {
+       "texto": "em grandes empresas",
+       "quando": "empresas"
+      }
+     ]
+    },
+    "vencedor": "direita",
+    "quandoVencedor": "empresas"
+   },
+   "motivo": "comparação da fala"
+  },
+  {
+   "id": "f27",
+   "inicio": 527.22,
+   "duracao": 10.2,
+   "nome": "f27",
+   "origem": "texto/animação",
+   "layout": "cartao_cam",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "rosa",
+    "rotulo": "PENSE NISSO",
+    "itens": [
+     {
+      "texto": "potencializar o seu serviço",
+      "quando": "potencializar"
+     },
+     {
+      "texto": "se colocar à frente no mercado",
+      "quando": "frente"
+     },
+     {
+      "texto": "não ser superado pela IA",
+      "quando": "superado",
+      "marca": "x"
+     }
+    ],
+    "destaque": 1
+   },
+   "motivo": "conselho ao lado da webcam",
+   "lado": "dir"
+  },
+  {
+   "id": "f28",
+   "inicio": 537.42,
+   "duracao": 5.18,
+   "nome": "f28",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "O RISCO REAL",
+    "linhas": [
+     {
+      "texto": "entrega tão básica"
+     },
+     {
+      "texto": "substituído muito rápido"
+     }
+    ],
+    "destaque": "substituído",
+    "quando": "básica",
+    "fundo": "transparente"
+   },
+   "motivo": "alerta curto sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "f29",
+   "inicio": 544.1,
+   "duracao": 11.4,
+   "nome": "f29",
+   "origem": "texto/animação",
+   "layout": "pip",
+   "cena": {
+    "modelo": "frase",
+    "fundo": "roxo",
+    "rotulo": "A IDEIA DESTE VÍDEO",
+    "linhas": [
+     {
+      "texto": "uma coisa honesta",
+      "estilo": "normal",
+      "quando": "honesta"
+     },
+     {
+      "texto": "como está funcionando o mercado",
+      "estilo": "normal",
+      "quando": "funcionando"
+     },
+     {
+      "texto": "utilizar isso a favor de vocês",
+      "estilo": "destaque",
+      "quando": "utilizar"
+     }
+    ]
+   },
+   "motivo": "resumo da intenção",
+   "pip_pos": "inf_esq",
+   "transicao": "corte"
+  },
+  {
+   "id": "f30",
+   "inicio": 559.32,
+   "duracao": 11.72,
+   "nome": "f30",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "icones",
+    "fundo": "roxo",
+    "rotulo": "YOUTUBE AMERICANO",
+    "titulo": "Infinitos vídeos ensinando",
+    "itens": [
+     {
+      "texto": "como utilizar",
+      "quando": "utilizar",
+      "icone": "chat"
+     },
+     {
+      "texto": "criação de produto",
+      "quando": "criação",
+      "icone": "lampada"
+     },
+     {
+      "texto": "fazer dinheiro com IA",
+      "quando": "dinheiro",
+      "icone": "moeda"
+     }
+    ],
+    "destaque": 2
+   },
+   "motivo": "temas citados"
+  },
+  {
+   "id": "b22",
+   "inicio": 571.04,
+   "duracao": 9.96,
+   "nome": "b22",
+   "origem": "texto/animação",
+   "layout": "split_dir",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "roxo",
+    "rotulo": "NO BRASIL",
+    "marca": "x",
+    "itens": [
+     {
+      "texto": "vender curso",
+      "quando": "curso"
+     },
+     {
+      "texto": "vender palestra",
+      "quando": "palestra"
+     },
+     {
+      "texto": "vender PDF",
+      "quando": "PDF"
+     }
+    ]
+   },
+   "motivo": "o que ele critica: ✗"
+  },
+  {
+   "id": "f31",
+   "inicio": 582.6,
+   "duracao": 6.8,
+   "nome": "f31",
+   "origem": "texto/animação",
+   "layout": "texto_lateral",
+   "cena": {
+    "modelo": "titulo_cinetico",
+    "rotulo": "MEU OBJETIVO",
+    "linhas": [
+     {
+      "texto": "se qualificar e entender"
+     },
+     {
+      "texto": "esse é o meu objetivo"
+     }
+    ],
+    "destaque": "objetivo",
+    "quando": "qualificar",
+    "fundo": "transparente"
+   },
+   "motivo": "tese do canal sobre a câmera",
+   "transicao": "corte"
+  },
+  {
+   "id": "b23",
+   "inicio": 593.26,
+   "duracao": 13.2,
+   "nome": "b23",
+   "origem": "texto/animação",
+   "layout": "cheio",
+   "cena": {
+    "modelo": "linha_tempo",
+    "fundo": "roxo",
+    "rotulo": "A SÉRIE",
+    "titulo": "Próximos vídeos",
+    "marcos": [
+     {
+      "rotulo": "Este vídeo",
+      "texto": "o que o mercado está pedindo",
+      "quando": "pedindo"
+     },
+     {
+      "rotulo": "Próximos",
+      "texto": "como eu uso no trabalho",
+      "quando": "trabalho"
+     },
+     {
+      "rotulo": "Depois",
+      "texto": "como outras pessoas usam",
+      "quando": "outras"
+     }
+    ],
+    "destaque": 1
+   },
+   "motivo": "sequência da série"
+  },
+  {
+   "id": "f32",
+   "inicio": 608.14,
+   "duracao": 14.68,
+   "nome": "f32",
+   "origem": "texto/animação",
+   "layout": "split",
+   "cena": {
+    "modelo": "lista_check",
+    "fundo": "roxo",
+    "rotulo": "POTENCIALIZE",
+    "titulo": "Com a ferramenta",
+    "itens": [
+     {
+      "texto": "potencializar a capacidade",
+      "quando": "potencializar"
+     },
+     {
+      "texto": "melhorar e aprender",
+      "quando": "melhorar"
+     },
+     {
+      "texto": "uma pessoa mais qualificada",
+      "quando": "qualificada"
+     }
+    ],
+    "destaque": 2
+   },
+   "motivo": "fechamento em lista"
+  }
+ ],
+ "palavras": "broll_revisao/v3/palavras.json",
+ "paleta": "gradiente",
+ "transicao_fundo": "faixa"
+}

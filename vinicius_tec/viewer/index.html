@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizador de edição</title>
+<style>
+@font-face { font-family: "Roboto"; font-weight: 400; src: url("/recursos/font_roboto/Roboto-Regular.ttf"); }
+@font-face { font-family: "Roboto"; font-weight: 500; src: url("/recursos/font_roboto/Roboto-Medium.ttf"); }
+@font-face { font-family: "Roboto"; font-weight: 700; src: url("/recursos/font_roboto/Roboto-Bold.ttf"); }
+:root {
+  --bg: #1b211f; --painel: #2C3531; --borda: #3d4a45; --texto: #eef3f1; --suave: #a9b8b2;
+  --acento: #D9B08C; --teal: #116466; --ok: #4caf7a; --ruim: #e0625a; --pend: #d9a441;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--texto); font-family: "Roboto", system-ui, sans-serif; font-size: 14px; }
+header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: var(--painel); border-bottom: 1px solid var(--borda); }
+header h1 { font-size: 16px; margin: 0; font-weight: 500; }
+header .sub { color: var(--suave); }
+header .estado { margin-left: auto; color: var(--suave); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; container-type: size; }
+.stage video.base { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage.sem-video video.base { visibility: hidden; }
+.broll { position: absolute; display: none; background: #111; overflow: hidden; }
+.broll.cheio { inset: 0; }
+.broll.canto { top: 4cqh; right: 3cqw; width: 38cqw; aspect-ratio: 16 / 9; border-radius: 6px; border: 2px solid var(--acento); }
+.broll img, .broll video { width: 100%; height: 100%; object-fit: cover; }
+.broll .cartao { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #3A4541; color: #fff; text-align: center; gap: 1cqh; font-size: 3.2cqh; }
+.broll .cartao small { color: var(--acento); font-size: 2.4cqh; }
+.broll .rotulo { position: absolute; left: 1cqw; top: 1cqh; background: rgba(0,0,0,.6); color: #fff; font-size: 2.2cqh; padding: .4cqh 1cqw; border-radius: 4px; }
+.legenda { position: absolute; left: 50%; transform: translate(-50%, -50%); width: max-content; text-align: center; white-space: pre-line;
+  opacity: 0; transition: opacity 120ms; pointer-events: none; line-height: 1.25; padding: .5cqh 1.6cqw; border-radius: .8cqh; }
+.legenda.visivel { opacity: 1; }
+.controles { margin-top: 10px; background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 10px 12px; }
+.linha { display: flex; align-items: center; gap: 10px; }
+button { background: var(--teal); color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+button.sec { background: #3d4a45; }
+button:hover { filter: brightness(1.15); }
+.tempo { font-variant-numeric: tabular-nums; color: var(--suave); min-width: 110px; }
+.barra { position: relative; flex: 1; height: 28px; }
+.barra input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; z-index: 2; }
+.barra .marca { position: absolute; top: 4px; height: 20px; border-radius: 3px; opacity: .85; z-index: 1; cursor: pointer; min-width: 4px; }
+.marca.pendente { background: var(--pend); } .marca.aprovado { background: var(--ok); } .marca.reprovado { background: var(--ruim); }
+.barra .trilho { position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: #46544e; border-radius: 2px; }
+.painel { background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.painel h2 { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--acento); text-transform: uppercase; letter-spacing: .04em; }
+.camada { display: grid; grid-template-columns: 1fr 110px; align-items: center; gap: 8px; padding: 3px 0; }
+.camada label { display: flex; align-items: center; gap: 8px; }
+.camada .off { color: var(--suave); font-size: 12px; }
+.ctl { display: grid; grid-template-columns: 110px 1fr 44px; align-items: center; gap: 8px; padding: 2px 0; }
+.ctl span.v { color: var(--suave); text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { accent-color: var(--acento); }
+select, input[type=text] { background: #1f2825; color: var(--texto); border: 1px solid var(--borda); border-radius: 6px; padding: 5px 8px; font: inherit; }
+.item { border: 1px solid var(--borda); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+.item.ativo { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento); }
+.item .topo { display: flex; align-items: center; gap: 8px; }
+.item .nome { font-weight: 500; flex: 1; }
+.item .meta { color: var(--suave); font-size: 12px; margin: 2px 0 6px; }
+.item .acoes { display: flex; gap: 6px; align-items: center; }
+.item .acoes button { padding: 4px 9px; }
+.item .acoes input { flex: 1; min-width: 0; }
+button.ok.sel { background: var(--ok); } button.ruim.sel { background: var(--ruim); }
+button.ok, button.ruim { background: #3d4a45; }
+.resumo { display: flex; gap: 12px; color: var(--suave); }
+.resumo b { color: var(--texto); }
+.dica { color: var(--suave); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Visualizador</h1>
+  <span class="sub" id="canal"></span>
+  <select id="projetos" title="Projeto"></select>
+  <span class="estado" id="estado"></span>
+</header>
+
+<main>
+  <section>
+    <div class="stage" id="stage">
+      <video class="base" id="video" muted playsinline preload="auto"></video>
+      <div class="broll cheio" id="broll"></div>
+      <div class="legenda" id="legenda"></div>
+    </div>
+    <div class="controles">
+      <div class="linha">
+        <button id="play">Play</button>
+        <button class="sec" id="voltar" title="Voltar 5 s">-5 s</button>
+        <button class="sec" id="avancar" title="Avançar 5 s">+5 s</button>
+        <div class="barra" id="barra">
+          <div class="trilho"></div>
+          <input type="range" id="busca" min="0" max="1" step="0.01" value="0">
+        </div>
+        <span class="tempo" id="tempo">00:00 / 00:00</span>
+        <select id="velocidade" title="Velocidade">
+          <option value="0.75">0,75x</option><option value="1" selected>1x</option>
+          <option value="1.5">1,5x</option><option value="2">2x</option>
+        </select>
+      </div>
+      <div class="dica">Espaço: play/pause · Setas: ±5 s · [ e ]: B-roll anterior/próximo · barras coloridas: B-rolls (amarelo pendente, verde aprovado, vermelho reprovado)</div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="painel">
+      <h2>Camadas</h2>
+      <div id="camadas"></div>
+    </div>
+
+    <div class="painel">
+      <h2>Legenda</h2>
+      <div class="ctl"><label for="s-y">Posição (vertical)</label><input type="range" id="s-y" min="10" max="96" step="1"><span class="v" id="v-y"></span></div>
+      <div class="ctl"><label for="s-tam">Tamanho</label><input type="range" id="s-tam" min="2" max="9" step="0.1"><span class="v" id="v-tam"></span></div>
+      <div class="ctl"><label for="s-larg">Largura máx.</label><input type="range" id="s-larg" min="30" max="100" step="1"><span class="v" id="v-larg"></span></div>
+      <div class="ctl"><label for="s-op">Opac. da caixa</label><input type="range" id="s-op" min="0" max="1" step="0.05"><span class="v" id="v-op"></span></div>
+      <div class="ctl"><label for="s-caixa">Caixa de fundo</label><input type="checkbox" id="s-caixa"><span></span></div>
+      <div class="linha" style="margin-top:8px"><button id="salvar-estilo">Salvar estilo da legenda</button><span class="dica" id="estilo-msg"></span></div>
+    </div>
+
+    <div class="painel">
+      <h2>B-roll</h2>
+      <div class="linha" style="margin-bottom:8px">
+        <label for="modo">Exibir</label>
+        <select id="modo"><option value="cheio">Tela cheia</option><option value="canto">Canto (miniatura)</option></select>
+      </div>
+      <div class="resumo" id="resumo"></div>
+      <div id="lista" style="margin-top:8px; position:relative; max-height:420px; overflow-y:auto"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="cenas.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let PALAVRAS = [];
+const params = new URLSearchParams(location.search);
+let projeto = params.get("projeto") || "";
+const base = () => "/" + projeto + "/";
+const url = (rel) => base() + rel.split("/").map(encodeURIComponent).join("/");
+
+let timeline, estilo, cues = [], validacao = {}, camadas = {}, audios = {};
+let ativoId = null, brollVideo = null, salvarTimer = null;
+const IMG = /\.(jpe?g|png|gif|webp|svg)$/i;
+
+const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); };
+const video = $("video");
+
+async function api(arquivo, dados) {
+  const r = await fetch(`/api/salvar?projeto=${encodeURIComponent(projeto)}&arquivo=${encodeURIComponent(arquivo)}`,
+    { method: "POST", body: JSON.stringify(dados) });
+  return r.json();
+}
+
+function parseSRT(txt) {
+  const out = [];
+  const t = (h, m, s, ms) => (+h) * 3600 + (+m) * 60 + (+s) + (+ms) / 1000;
+  for (const bloco of txt.replace(/\r/g, "").trim().split(/\n\n+/)) {
+    const l = bloco.split("\n");
+    const m = (l[1] || "").match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/);
+    if (m) out.push({ ini: t(m[1], m[2], m[3], m[4]), fim: t(m[5], m[6], m[7], m[8]), texto: l.slice(2).join("\n") });
+  }
+  return out;
+}
+
+async function carregar() {
+  const lista = await (await fetch("/api/projetos")).json();
+  if (!projeto) projeto = lista[lista.length - 1] || "";
+  $("projetos").innerHTML = lista.map((p) => `<option ${p === projeto ? "selected" : ""}>${p}</option>`).join("");
+  $("projetos").onchange = () => { location.search = "?projeto=" + $("projetos").value; };
+
+  timeline = await (await fetch(base() + "timeline.json")).json();
+  $("titulo").textContent = timeline.titulo || projeto;
+  $("canal").textContent = timeline.canal || "";
+  document.title = (timeline.titulo || projeto) + " · visualizador";
+
+  estilo = await (await fetch(base() + timeline.legenda.estilo)).json();
+  cues = parseSRT(await (await fetch(base() + timeline.legenda.arquivo)).text());
+  try { const r = await fetch(base() + "validacao.json"); if (r.ok) validacao = await r.json(); } catch (e) {}
+  if (timeline.palavras) {
+    const janelas = await (await fetch(base() + timeline.palavras)).json();
+    PALAVRAS = janelas.flatMap((j) => j.palavras).sort((a, b) => a.t - b.t);
+  }
+
+  video.src = url(timeline.video);
+  montarAudios();
+  montarCamadas();
+  montarEstilo();
+  montarBroll();
+  montarMarcas();
+  $("modo").value = localStorage.getItem("modoBroll") || "cheio";
+  $("broll").className = "broll " + $("modo").value;
+  $("modo").onchange = () => { localStorage.setItem("modoBroll", $("modo").value); $("broll").className = "broll " + $("modo").value; };
+  requestAnimationFrame(loop);
+}
+
+/* ---------- áudio ---------- */
+function montarAudios() {
+  for (const a of timeline.audio) {
+    if (!a.arquivo) continue;
+    const el = new Audio(url(a.arquivo));
+    el.preload = "auto"; el.volume = a.volume ?? 1;
+    audios[a.id] = el;
+  }
+}
+function sincronizarAudios(forcar) {
+  for (const id in audios) {
+    const el = audios[id];
+    if (forcar || Math.abs(el.currentTime - video.currentTime) > 0.25) el.currentTime = video.currentTime;
+  }
+}
+
+/* ---------- camadas ---------- */
+function montarCamadas() {
+  const defs = [
+    { id: "video", nome: "Vídeo base" },
+    ...timeline.audio.map((a) => ({ id: a.id, nome: a.nome + (a.arquivo ? "" : " (sem arquivo)"), vol: a.arquivo ? (a.volume ?? 1) : null, sem: !a.arquivo, desl: a.ligado === false })),
+    { id: "legenda", nome: timeline.legenda && timeline.legenda.queimar === false ? "Legendas (prévia, vão em arquivo)" : "Legendas" },
+    { id: "broll", nome: "B-roll" },
+  ];
+  $("camadas").innerHTML = "";
+  for (const d of defs) {
+    camadas[d.id] = !d.sem && !d.desl;
+    const div = document.createElement("div");
+    div.className = "camada";
+    div.innerHTML = `<label><input type="checkbox" ${d.sem ? "disabled" : (d.desl ? "" : "checked")} data-id="${d.id}"> ${d.nome}</label>` +
+      (d.vol !== null && d.vol !== undefined ? `<input type="range" min="0" max="1" step="0.05" value="${d.vol}" data-vol="${d.id}">` : `<span class="off"></span>`);
+    $("camadas").appendChild(div);
+  }
+  $("camadas").querySelectorAll("input[type=checkbox]").forEach((c) => c.onchange = () => { camadas[c.dataset.id] = c.checked; aplicarCamadas(); });
+  $("camadas").querySelectorAll("input[data-vol]").forEach((r) => r.oninput = () => {
+    const a = timeline.audio.find((x) => x.id === r.dataset.vol);
+    if (a) a.volume = +r.value;
+    if (audios[r.dataset.vol]) audios[r.dataset.vol].volume = +r.value;
+    agendarSalvarVolumes();
+  });
+  aplicarCamadas();
+}
+function aplicarCamadas() {
+  $("stage").classList.toggle("sem-video", !camadas.video);
+  for (const id in audios) audios[id].muted = !camadas[id];
+}
+
+/* ---------- estilo da legenda ---------- */
+function aplicarEstilo() {
+  const l = $("legenda");
+  l.style.fontFamily = `"${estilo.fonte || "Roboto"}", sans-serif`;
+  l.style.fontWeight = estilo.peso || 500;
+  l.style.fontSize = (estilo.tamanho_pct || 4.6) + "cqh";
+  l.style.color = estilo.cor_texto || "#fff";
+  l.style.top = (estilo.posicao_y_pct ?? 86) + "%";
+  l.style.maxWidth = (estilo.largura_max_pct || 80) + "%";
+  l.style.transitionDuration = (estilo.fade_ms ?? 120) + "ms";
+  const hex = estilo.cor_caixa || "#2C3531";
+  const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+  l.style.background = estilo.caixa ? `rgba(${r},${g},${b},${estilo.opacidade_caixa ?? 0.8})` : "transparent";
+  l.style.textShadow = estilo.caixa ? "none" : "0 0 .6cqh #000, 0 0 .6cqh #000";
+}
+function montarEstilo() {
+  const liga = (id, chave, vid, fmtv, num = true) => {
+    const el = $(id);
+    el.value = estilo[chave];
+    $(vid).textContent = fmtv(estilo[chave]);
+    el.oninput = () => { estilo[chave] = +el.value; $(vid).textContent = fmtv(estilo[chave]); aplicarEstilo(); };
+  };
+  liga("s-y", "posicao_y_pct", "v-y", (v) => v + "%");
+  liga("s-tam", "tamanho_pct", "v-tam", (v) => v.toFixed(1));
+  liga("s-larg", "largura_max_pct", "v-larg", (v) => v + "%");
+  liga("s-op", "opacidade_caixa", "v-op", (v) => Math.round(v * 100) + "%");
+  $("s-caixa").checked = !!estilo.caixa;
+  $("s-caixa").onchange = () => { estilo.caixa = $("s-caixa").checked; aplicarEstilo(); };
+  $("salvar-estilo").onclick = async () => {
+    const r = await api("legenda/estilo.json", estilo);
+    $("estilo-msg").textContent = r.ok ? "Estilo salvo em legenda/estilo.json" : "Erro ao salvar";
+  };
+  aplicarEstilo();
+}
+
+/* ---------- B-roll ---------- */
+const statusDe = (id) => (validacao[id] && validacao[id].status) || "pendente";
+const notaDe = (id) => (validacao[id] && validacao[id].nota) || "";
+
+function agendarSalvar() {
+  $("estado").textContent = "Salvando...";
+  clearTimeout(salvarTimer);
+  salvarTimer = setTimeout(async () => {
+    const r = await api("validacao.json", validacao);
+    $("estado").textContent = r.ok ? "Validação salva" : "Erro ao salvar a validação";
+  }, 400);
+}
+let volumesTimer = null;
+function agendarSalvarVolumes() {
+  $("estado").textContent = "Salvando volume...";
+  clearTimeout(volumesTimer);
+  volumesTimer = setTimeout(async () => {
+    const r = await api("timeline.json", timeline);
+    $("estado").textContent = r.ok ? "Volume salvo em timeline.json" : "Erro ao salvar o volume";
+  }, 600);
+}
+function atualizarResumo() {
+  const c = { pendente: 0, aprovado: 0, reprovado: 0 };
+  timeline.broll.forEach((b) => c[statusDe(b.id)]++);
+  $("resumo").innerHTML = `<span><b>${c.aprovado}</b> aprovados</span><span><b>${c.reprovado}</b> reprovados</span><span><b>${c.pendente}</b> pendentes</span>`;
+}
+function montarBroll() {
+  $("lista").innerHTML = "";
+  for (const b of timeline.broll) {
+    const d = document.createElement("div");
+    d.className = "item"; d.id = "item-" + b.id;
+    d.innerHTML = `<div class="topo"><span class="nome">${b.nome}</span><button class="sec" data-ir="${b.id}">Ir</button></div>
+      <div class="meta">${fmt(b.inicio)} · ${b.duracao}s · ${b.origem}${b.arquivo ? "" : " · sem arquivo"}</div>
+      <div class="acoes">
+        <button class="ok" data-st="aprovado" data-id="${b.id}">Aprovar</button>
+        <button class="ruim" data-st="reprovado" data-id="${b.id}">Reprovar</button>
+        <input type="text" placeholder="Nota" value="${notaDe(b.id).replace(/"/g, "&quot;")}" data-nota="${b.id}">
+      </div>`;
+    $("lista").appendChild(d);
+  }
+  $("lista").querySelectorAll("button[data-st]").forEach((bt) => bt.onclick = () => {
+    const id = bt.dataset.id;
+    const novo = statusDe(id) === bt.dataset.st ? "pendente" : bt.dataset.st;
+    validacao[id] = { ...(validacao[id] || {}), status: novo };
+    pintarStatus(); atualizarResumo(); agendarSalvar();
+  });
+  $("lista").querySelectorAll("input[data-nota]").forEach((i) => i.oninput = () => {
+    const id = i.dataset.nota;
+    validacao[id] = { ...(validacao[id] || {}), status: statusDe(id), nota: i.value };
+    agendarSalvar();
+  });
+  $("lista").querySelectorAll("button[data-ir]").forEach((bt) => bt.onclick = () => {
+    const b = timeline.broll.find((x) => x.id === bt.dataset.ir);
+    buscar(Math.max(0, b.inicio - 2));
+  });
+  pintarStatus(); atualizarResumo();
+}
+function pintarStatus() {
+  for (const b of timeline.broll) {
+    const st = statusDe(b.id), item = $("item-" + b.id);
+    item.querySelector(".ok").classList.toggle("sel", st === "aprovado");
+    item.querySelector(".ruim").classList.toggle("sel", st === "reprovado");
+    const marca = document.getElementById("marca-" + b.id);
+    if (marca) marca.className = "marca " + st;
+  }
+}
+function montarMarcas() {
+  const dur = video.duration || 0;
+  document.querySelectorAll(".marca").forEach((m) => m.remove());
+  if (!dur) return;
+  for (const b of timeline.broll) {
+    const m = document.createElement("div");
+    m.id = "marca-" + b.id; m.className = "marca " + statusDe(b.id); m.title = b.nome + " (" + fmt(b.inicio) + ")";
+    m.style.left = (b.inicio / dur * 100) + "%"; m.style.width = (b.duracao / dur * 100) + "%";
+    m.onclick = () => buscar(Math.max(0, b.inicio - 1));
+    $("barra").insertBefore(m, $("busca"));
+  }
+}
+function mostrarBroll(item) {
+  const box = $("broll");
+  box.innerHTML = ""; brollVideo = null;
+  if (!item) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  if (item.cena) {
+    box.innerHTML = '<svg id="cena-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"></svg>';
+    return;
+  }
+  if (!item.arquivo) {
+    box.innerHTML = `<div class="cartao"><div>${item.nome}</div><small>SEM ARQUIVO · ${item.origem}</small></div>`;
+  } else if (IMG.test(item.arquivo)) {
+    box.innerHTML = `<img src="${url(item.arquivo)}" alt="">`;
+  } else {
+    const v = document.createElement("video");
+    v.src = url(item.arquivo); v.muted = true; v.playsInline = true; v.loop = true;
+    box.appendChild(v); brollVideo = v;
+    v.currentTime = Math.max(0, video.currentTime - item.inicio);
+    if (!video.paused) v.play().catch(() => {});
+  }
+  const r = document.createElement("div"); r.className = "rotulo"; r.textContent = item.nome; box.appendChild(r);
+}
+
+/* ---------- loop de exibição ---------- */
+let idxCue = 0;
+function cueAtiva(t) {
+  if (idxCue >= cues.length || (cues[idxCue] && t < cues[idxCue].ini && idxCue > 0 && t < cues[idxCue - 1].fim)) idxCue = 0;
+  while (idxCue < cues.length - 1 && t >= cues[idxCue].fim) idxCue++;
+  while (idxCue > 0 && t < cues[idxCue].ini && t < cues[idxCue - 1].fim) idxCue--;
+  const c = cues[idxCue];
+  return c && t >= c.ini && t < c.fim ? c : null;
+}
+let ultimaCue = null;
+function loop() {
+  const t = video.currentTime || 0, dur = video.duration || 0;
+  if (dur) { if (document.activeElement !== $("busca")) $("busca").value = t; $("tempo").textContent = fmt(t) + " / " + fmt(dur); }
+
+  const cue = camadas.legenda ? cueAtiva(t) : null;
+  if (cue !== ultimaCue) {
+    ultimaCue = cue;
+    const l = $("legenda");
+    if (cue) { l.textContent = cue.texto; l.classList.add("visivel"); } else { l.classList.remove("visivel"); }
+  }
+
+  const item = camadas.broll ? timeline.broll.find((b) => t >= b.inicio && t < b.inicio + b.duracao) : null;
+  const novoId = item ? item.id : null;
+  if (novoId !== ativoId) {
+    ativoId = novoId; mostrarBroll(item);
+    document.querySelectorAll(".item").forEach((e) => e.classList.toggle("ativo", e.id === "item-" + ativoId));
+    if (item) { const L = $("lista"), el = document.getElementById("item-" + item.id); L.scrollTop = el.offsetTop - L.offsetTop - 6; }
+  }
+  if (item && item.cena) { const sv = document.getElementById("cena-svg"); if (sv) sv.innerHTML = Cenas.render(item, t, PALAVRAS); }
+  if (brollVideo && item && Math.abs(brollVideo.currentTime - (t - item.inicio)) > 0.4) brollVideo.currentTime = Math.max(0, t - item.inicio);
+
+  if (!video.paused) sincronizarAudios(false);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- controles ---------- */
+function buscar(t) {
+  video.currentTime = t; sincronizarAudios(true); ultimaCue = null;
+}
+function alternar() {
+  if (video.paused) {
+    sincronizarAudios(true);
+    video.play(); for (const id in audios) audios[id].play().catch(() => {});
+    if (brollVideo) brollVideo.play().catch(() => {});
+  } else {
+    video.pause(); for (const id in audios) audios[id].pause();
+    if (brollVideo) brollVideo.pause();
+  }
+}
+$("play").onclick = alternar;
+video.addEventListener("play", () => { $("play").textContent = "Pause"; });
+video.addEventListener("pause", () => { $("play").textContent = "Play"; });
+video.addEventListener("loadedmetadata", () => { $("busca").max = video.duration; montarMarcas(); });
+video.addEventListener("ended", () => { for (const id in audios) audios[id].pause(); });
+$("busca").oninput = () => buscar(+$("busca").value);
+$("voltar").onclick = () => buscar(Math.max(0, video.currentTime - 5));
+$("avancar").onclick = () => buscar(Math.min(video.duration, video.currentTime + 5));
+$("velocidade").onchange = () => {
+  const v = +$("velocidade").value; video.playbackRate = v;
+  for (const id in audios) audios[id].playbackRate = v;
+  if (brollVideo) brollVideo.playbackRate = v;
+};
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName) && document.activeElement.type !== "range") return;
+  if (e.code === "Space") { e.preventDefault(); alternar(); }
+  else if (e.key === "ArrowLeft") buscar(Math.max(0, video.currentTime - 5));
+  else if (e.key === "ArrowRight") buscar(Math.min(video.duration, video.currentTime + 5));
+  else if (e.key === "]" || e.key === "[") {
+    const t = video.currentTime, lista = timeline.broll;
+    const alvo = e.key === "]" ? lista.find((b) => b.inicio > t + 0.5) : [...lista].reverse().find((b) => b.inicio < t - 1.5);
+    if (alvo) buscar(Math.max(0, alvo.inicio - 1));
+  }
+});
+
+carregar().catch((e) => { $("estado").textContent = "Erro: " + e.message; console.error(e); });
+</script>
+</body>
+</html>

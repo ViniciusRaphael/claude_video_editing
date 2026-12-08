@@ -1,0 +1,21 @@
+# Dependências Python dos scripts em vinicius_tec/recursos/scripts_tratamento_video
+# Instalar: python -m venv .venv  e depois  .venv\Scripts\pip install -r requirements.txt
+#
+# Fora do Python (instalar à parte):
+#   - ffmpeg e ffprobe no PATH (winget install Gyan.FFmpeg)
+#   - Node.js, para os clipes de B-roll: cd vinicius_tec/render && npm install
+
+faster-whisper==1.2.1   # transcrição local (gerar_legendas.py, palavras_janelas.py)
+numpy>=2.0,<2.5         # tratamento de voz e efeitos sonoros (2.5+ exige Python 3.12)
+scipy<1.18              # tratar_voz.py, gerar_sfx.py (1.18+ exige Python 3.12)
+nara-wpe==0.0.11        # dereverberação (tratar_voz.py)
+fonttools>=4.50          # medir largura de texto e gerar instancias de fontes
+opencv-python-headless  # deteccao de rosto (face_zoom.py, rosto_cenas.py)
+pillow                  # miniaturas, folhas de quadros e Shorts
+rembg                   # recorte da pessoa na miniatura (miniatura/preparar_pessoa.py)
+onnxruntime             # usado pelo rembg (CPU)
+
+# Remocao de musica da fonte (remover_musica.py), CPU: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+demucs
+soundfile
+yt-dlp                  # fonte_entrevista.py (cortes de entrevistas)

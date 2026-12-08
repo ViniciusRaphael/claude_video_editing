@@ -1,0 +1,12 @@
+{
+  "fonte": "Roboto",
+  "peso": 500,
+  "tamanho_pct": 4.6,
+  "cor_texto": "#FFFFFF",
+  "caixa": false,
+  "cor_caixa": "#2C3531",
+  "opacidade_caixa": 0,
+  "posicao_y_pct": 91,
+  "largura_max_pct": 100,
+  "fade_ms": 120
+}
