@@ -6,28 +6,19 @@ Você entrega o vídeo gravado. O Claude corta os silêncios, limpa a voz, faz a
 
 ## Como funciona a edição
 
-```mermaid
-flowchart TD
-    A["🎥 Você entrega o vídeo gravado"] --> B["✂️ Corta os silêncios e limpa a voz"]
-    B --> C["💬 Transcreve e cria a legenda"]
-    C --> D["🎨 Cria animações, miniaturas, título e descrição"]
-    D --> E["🎬 Monta o rascunho com música e efeitos"]
-    E --> F{"👀 Você aprova?"}
-    F -- "Quero ajustes" --> E
-    F -- "Sim" --> G["✅ Gera e confere o vídeo final"]
-    G --> H["📱 Sugere Shorts"]
-    style A fill:#F97316,stroke:#F97316,color:#0B0F19
-    style F fill:#F97316,stroke:#F97316,color:#0B0F19
-```
+A skill `produzir-video` coordena o trabalho e chama um agente especialista para cada tarefa. O que segue regra fixa, como cortar e exportar, é feito por scripts.
 
-Em laranja está a sua parte. O resto o Claude faz.
+![Fluxograma da edição em 7 etapas, com o agente e o modelo de cada uma. As mesmas informações estão na lista abaixo.](vinicius_tec/recursos/documentos/fluxo_edicao.svg)
 
-1. **Áudio:** remove as pausas e o ruído, e ajusta o volume da voz.
-2. **Legenda:** transcreve a fala no seu próprio computador.
-3. **Criação:** faz animações que acompanham o que você diz, duas opções de miniatura, título e descrição.
-4. **Rascunho:** junta tudo para você assistir e pedir ajustes com as suas palavras.
-5. **Vídeo final:** depois da sua aprovação, exporta em 1080p e confere o resultado.
-6. **Shorts:** sugere os melhores trechos, e você escolhe quais produzir.
+1. **Áudio:** um script remove os silêncios, e o `audio-especialista` (Haiku) limpa a voz.
+2. **Legenda:** o `transcricao-legendas` (Haiku) transcreve a fala no seu próprio computador.
+3. **Planejamento:** o `editor-cortes` (Sonnet) define a estrutura e os capítulos, e o `feedback-retencao` (Sonnet) sugere cortes.
+4. **Criação:** o `broll-animacao` (Sonnet) planeja as cenas, o `broll-3d` (Opus) faz as 3D, o `thumbnail-artista` (Sonnet) cria as miniaturas e o `seo-engajamento` (Sonnet) escreve título e descrição.
+5. **Rascunho:** scripts juntam tudo para você assistir e pedir ajustes com as suas palavras.
+6. **Vídeo final:** depois da sua aprovação, scripts exportam em 1080p, e o `qa-revisor` (Sonnet) confere o resultado.
+7. **Shorts:** o Claude sugere os melhores trechos, e você escolhe quais produzir.
+
+**Por que modelos diferentes?** O Haiku é o mais econômico e faz as tarefas simples. O Sonnet cuida do que exige julgamento. O Opus, mais caro, fica só com as cenas 3D.
 
 **Você decide:** só os silêncios são cortados automaticamente. Para cortar uma fala ou baixar um arquivo, o Claude pede sua autorização.
 
@@ -40,7 +31,12 @@ Você precisa de um computador com Windows e do [Claude Code](https://claude.com
 3. Cole esta mensagem:
 
 ```text
-Prepare este computador para usar a skill produzir-video e instale o que faltar. Depois, adapte o estúdio ao meu canal: pergunte meu nome, tema, público, tom de voz, LinkedIn e e-mail de contato, e atualize CLAUDE.md, canal.md, modelo_descricao.md e contato.local.md.
+Prepare este computador para usar a skill produzir-video
+e instale o que faltar.
+
+Depois, adapte o estúdio ao meu canal: pergunte meu nome, tema,
+público, tom de voz, LinkedIn e e-mail de contato. Atualize CLAUDE.md,
+canal.md, modelo_descricao.md e contato.local.md.
 ```
 
 O Claude verifica o que falta, pede sua autorização e guia a instalação. Se ele pedir para reabrir o programa, reabra na mesma pasta e cole a mensagem de novo. Responda também às perguntas sobre o canal: sem isso, as descrições saem com o **meu** nome e LinkedIn.
@@ -50,7 +46,8 @@ O Claude verifica o que falta, pede sua autorização e guia a instalação. Se 
 Cole esta mensagem, trocando o nome do projeto e o caminho do vídeo:
 
 ```text
-Crie o projeto meu_video com o arquivo C:\Videos\gravacao.mp4 e produza com a skill produzir-video.
+Crie o projeto meu_video com o arquivo C:\Videos\gravacao.mp4
+e produza com a skill produzir-video.
 ```
 
 O resultado fica em `vinicius_tec\meu_video\output`: vídeo, legenda, miniaturas e texto para publicar.

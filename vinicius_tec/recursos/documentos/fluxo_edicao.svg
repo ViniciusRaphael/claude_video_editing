@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1500" width="900" height="1500" role="img" aria-labelledby="t" font-family="Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Fluxo de edição com o agente e o modelo usados em cada etapa</title>
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker></defs>
+<rect x="1" y="1" width="898" height="1498" rx="18" fill="#F7F9FC" stroke="#DCE3EC" stroke-width="2"/>
+<rect x="30" y="30" width="730" height="66" rx="14" fill="#F97316"/>
+<text x="395.0" y="71.0" text-anchor="middle" font-size="23" font-weight="700" fill="#0F172A">Você entrega o vídeo gravado</text>
+<path d="M395.0 96V127" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="130" width="730" height="142" rx="14" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<text x="54" y="168" font-size="23" font-weight="700" fill="#0F172A">1. Áudio</text>
+<rect x="54" y="184" width="82" height="28" rx="14" fill="#E2E8F0"/><text x="95" y="204" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Script</text>
+<text x="152" y="204" font-size="18" fill="#334155">Corta os silêncios</text>
+<rect x="54" y="222" width="82" height="28" rx="14" fill="#BAE6FD"/><text x="95" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Haiku</text>
+<text x="152" y="242" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">audio-especialista</text>
+<text x="376" y="242" font-size="18" fill="#334155">Limpa a voz e ajusta o volume</text>
+<path d="M395.0 272V303" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="306" width="730" height="104" rx="14" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<text x="54" y="344" font-size="23" font-weight="700" fill="#0F172A">2. Legenda</text>
+<rect x="54" y="360" width="82" height="28" rx="14" fill="#BAE6FD"/><text x="95" y="380" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Haiku</text>
+<text x="152" y="380" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">transcricao-legendas</text>
+<text x="376" y="380" font-size="18" fill="#334155">Transcreve e revisa a legenda</text>
+<path d="M395.0 410V441" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="444" width="730" height="142" rx="14" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<text x="54" y="482" font-size="23" font-weight="700" fill="#0F172A">3. Planejamento</text>
+<rect x="54" y="498" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="95" y="518" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<text x="152" y="518" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">editor-cortes</text>
+<text x="376" y="518" font-size="18" fill="#334155">Define gancho, estrutura e capítulos</text>
+<rect x="54" y="536" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="95" y="556" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<text x="152" y="556" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">feedback-retencao</text>
+<text x="376" y="556" font-size="18" fill="#334155">Sugere cortes para prender a atenção</text>
+<path d="M395.0 586V617" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="620" width="730" height="218" rx="14" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<text x="54" y="658" font-size="23" font-weight="700" fill="#0F172A">4. Criação</text>
+<rect x="54" y="674" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="95" y="694" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<text x="152" y="694" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">broll-animacao</text>
+<text x="376" y="694" font-size="18" fill="#334155">Planeja as cenas que cobrem a fala</text>
+<rect x="54" y="712" width="82" height="28" rx="14" fill="#6D28D9"/><text x="95" y="732" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Opus</text>
+<text x="152" y="732" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">broll-3d</text>
+<text x="376" y="732" font-size="18" fill="#334155">Constrói as cenas 3D</text>
+<rect x="54" y="750" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="95" y="770" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<text x="152" y="770" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">thumbnail-artista</text>
+<text x="376" y="770" font-size="18" fill="#334155">Cria duas miniaturas para testar</text>
+<rect x="54" y="788" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="95" y="808" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<text x="152" y="808" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">seo-engajamento</text>
+<text x="376" y="808" font-size="18" fill="#334155">Escreve título, descrição e tags</text>
+<path d="M395.0 838V869" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="872" width="730" height="104" rx="14" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<text x="54" y="910" font-size="23" font-weight="700" fill="#0F172A">5. Rascunho</text>
+<rect x="54" y="926" width="82" height="28" rx="14" fill="#E2E8F0"/><text x="95" y="946" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Script</text>
+<text x="152" y="946" font-size="18" fill="#334155">Sincroniza as cenas, mistura a música e monta o rascunho</text>
+<path d="M395.0 976V1007" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="1010" width="730" height="66" rx="14" fill="#F97316"/>
+<text x="395.0" y="1051.0" text-anchor="middle" font-size="23" font-weight="700" fill="#0F172A">Você assiste. Aprovou?</text>
+<path d="M395.0 1076V1107" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="1110" width="730" height="142" rx="14" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<text x="54" y="1148" font-size="23" font-weight="700" fill="#0F172A">6. Vídeo final</text>
+<rect x="54" y="1164" width="82" height="28" rx="14" fill="#E2E8F0"/><text x="95" y="1184" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Script</text>
+<text x="152" y="1184" font-size="18" fill="#334155">Aplica os cortes aprovados e exporta em 1080p</text>
+<rect x="54" y="1202" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="95" y="1222" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<text x="152" y="1222" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">qa-revisor</text>
+<text x="376" y="1222" font-size="18" fill="#334155">Confere se tudo está coerente</text>
+<path d="M395.0 1252V1283" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<rect x="30" y="1286" width="730" height="142" rx="14" fill="#FFFFFF" stroke="#B8C4D4" stroke-width="2"/>
+<text x="54" y="1324" font-size="23" font-weight="700" fill="#0F172A">7. Shorts</text>
+<rect x="54" y="1340" width="82" height="28" rx="14" fill="#E2E8F0"/><text x="95" y="1360" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Script</text>
+<text x="152" y="1360" font-size="18" fill="#334155">Gera os trechos que você escolher, na vertical</text>
+<rect x="54" y="1378" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="95" y="1398" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<text x="152" y="1398" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#0F172A">seo-engajamento</text>
+<text x="376" y="1398" font-size="18" fill="#334155">Escreve os textos para publicar</text>
+<text x="411.0" y="1099" font-size="18" font-weight="700" fill="#0F172A">Sim</text>
+<path d="M760 1043.0H800V924.0H764" stroke="#64748B" stroke-width="2.5" fill="none" marker-end="url(#s)"/>
+<text x="812" y="979.5" font-size="18" font-weight="700" fill="#0F172A">Quero</text><text x="812" y="1001.5" font-size="18" font-weight="700" fill="#0F172A">ajustes</text>
+<rect x="30" y="1455" width="22" height="22" rx="6" fill="#F97316"/><text x="62" y="1472" font-size="17" fill="#334155">Sua parte</text>
+<text x="180" y="1472" font-size="17" fill="#334155">Sem IA:</text>
+<rect x="248" y="1452" width="82" height="28" rx="14" fill="#E2E8F0"/><text x="289" y="1472" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Script</text>
+<text x="370" y="1472" font-size="17" fill="#334155">Agentes de IA:</text>
+<rect x="494" y="1452" width="82" height="28" rx="14" fill="#BAE6FD"/><text x="535" y="1472" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Haiku</text>
+<rect x="586" y="1452" width="82" height="28" rx="14" fill="#1D4ED8"/><text x="627" y="1472" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Sonnet</text>
+<rect x="678" y="1452" width="82" height="28" rx="14" fill="#6D28D9"/><text x="719" y="1472" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Opus</text>
+</svg>
