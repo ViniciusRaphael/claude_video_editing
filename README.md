@@ -2,86 +2,64 @@
 
 Você entrega o vídeo gravado. O Claude corta os silêncios, limpa a voz, faz a legenda, cria animações, miniaturas, título e descrição. **Você revisa antes do vídeo final.**
 
-É o processo que uso no meu canal. Não precisa saber programar: basta seguir os passos abaixo.
+É o processo que uso no meu canal, e não precisa saber programar.
 
-## Do que você precisa
+## Como funciona a edição
 
-- Um computador com **Windows**
-- O **[Claude Code](https://claude.com/claude-code)** instalado e uma conta com acesso a ele
-- Um vídeo gravado em **.mp4**, com você falando em português
-
-## Instale (só na primeira vez)
-
-**1. Instale os programas.** Abra o menu Iniciar, digite `PowerShell`, aperte Enter e cole uma linha de cada vez:
-
-```powershell
-winget install Git.Git
+```mermaid
+flowchart TD
+    A["🎥 Você entrega o vídeo gravado"] --> B["✂️ Corta os silêncios e limpa a voz"]
+    B --> C["💬 Transcreve e cria a legenda"]
+    C --> D["🎨 Cria animações, miniaturas, título e descrição"]
+    D --> E["🎬 Monta o rascunho com música e efeitos"]
+    E --> F{"👀 Você aprova?"}
+    F -- "Quero ajustes" --> E
+    F -- "Sim" --> G["✅ Gera e confere o vídeo final"]
+    G --> H["📱 Sugere Shorts"]
+    style A fill:#F97316,stroke:#F97316,color:#0B0F19
+    style F fill:#F97316,stroke:#F97316,color:#0B0F19
 ```
 
-```powershell
-winget install Python.Python.3.11
-```
+Em laranja está a sua parte. O resto o Claude faz.
 
-```powershell
-winget install OpenJS.NodeJS.LTS
-```
+1. **Áudio:** remove as pausas e o ruído, e ajusta o volume da voz.
+2. **Legenda:** transcreve a fala no seu próprio computador.
+3. **Criação:** faz animações que acompanham o que você diz, duas opções de miniatura, título e descrição.
+4. **Rascunho:** junta tudo para você assistir e pedir ajustes com as suas palavras.
+5. **Vídeo final:** depois da sua aprovação, exporta em 1080p e confere o resultado.
+6. **Shorts:** sugere os melhores trechos, e você escolhe quais produzir.
 
-```powershell
-winget install Gyan.FFmpeg
-```
+**Você decide:** só os silêncios são cortados automaticamente. Para cortar uma fala ou baixar um arquivo, o Claude pede sua autorização.
 
-Quando terminar, **feche o PowerShell**.
+## Instale
 
-**2. Baixe este projeto.** No alto desta página, clique em **Code > Download ZIP**. Extraia em uma pasta de caminho curto, como `C:\dev`.
+Você precisa de um computador com Windows e do [Claude Code](https://claude.com/claude-code).
 
-**3. Prepare o projeto.** Abra a pasta extraída, aquela em que aparece o arquivo `README.md`. Clique na barra de endereço da janela, digite `powershell` e aperte Enter. Cole:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .claude\skills\produzir-video\scripts\instalar.ps1
-```
-
-Espere aparecer **"Pronto"**. Se faltar algum programa, a mensagem diz qual instalar.
-
-**4. Deixe com a cara do seu canal.** Na mesma janela, digite `claude` e aperte Enter. Depois cole:
+1. Nesta página, clique em **Code > Download ZIP** e extraia em uma pasta de caminho curto, como `C:\dev`.
+2. Abra o Claude Code na pasta extraída, aquela em que aparece o arquivo `README.md`.
+3. Cole esta mensagem:
 
 ```text
-Adapte este estúdio ao meu canal. Pergunte meu nome, o tema do canal, o público, o tom de voz, meu LinkedIn e meu e-mail de contato. Depois atualize CLAUDE.md, canal.md e modelo_descricao.md, e crie o contato.local.md.
+Prepare este computador para usar a skill produzir-video e instale o que faltar. Depois, adapte o estúdio ao meu canal: pergunte meu nome, tema, público, tom de voz, LinkedIn e e-mail de contato, e atualize CLAUDE.md, canal.md, modelo_descricao.md e contato.local.md.
 ```
 
-Não pule este passo: sem ele, as descrições saem com o **meu** nome e o **meu** LinkedIn.
+O Claude verifica o que falta, pede sua autorização e guia a instalação. Se ele pedir para reabrir o programa, reabra na mesma pasta e cole a mensagem de novo. Responda também às perguntas sobre o canal: sem isso, as descrições saem com o **meu** nome e LinkedIn.
 
-## Edite um vídeo
+## Edite seu primeiro vídeo
 
-**1.** Abra o Claude Code na pasta do projeto, como no passo 4, e cole a mensagem abaixo. Troque o nome e o caminho pelos seus:
+Cole esta mensagem, trocando o nome do projeto e o caminho do vídeo:
 
 ```text
 Crie o projeto meu_video com o arquivo C:\Videos\gravacao.mp4 e produza com a skill produzir-video.
 ```
 
-No nome do projeto, use só letras sem acento, números e `_`.
+O resultado fica em `vinicius_tec\meu_video\output`: vídeo, legenda, miniaturas e texto para publicar.
 
-**2.** Responda às perguntas do Claude. Ele pede autorização antes de baixar arquivos e nunca corta uma fala sem você aprovar.
+Em alguns momentos, o Claude pede para abrir uma conversa nova e colar uma frase. É normal: ele continua de onde parou. Se aparecer um erro, cole a mensagem no Claude e peça ajuda.
 
-**3.** Quando o rascunho estiver pronto, o Claude mostra como abrir. Assista e peça ajustes com as suas palavras, por exemplo: "troque a cena do minuto 2".
+## Saiba mais
 
-**4.** Aprovou? O vídeo final, a legenda, as miniaturas e o texto para publicar ficam em `vinicius_tec\meu_video\output`.
-
-Em alguns momentos, o Claude pede para abrir uma conversa nova e colar uma frase. É normal: isso economiza o seu uso, e ele continua de onde parou.
-
-## Se algo der errado
-
-| Problema | O que fazer |
-|---|---|
-| "Filename too long" ou erro ao extrair | Use uma pasta mais curta, como `C:\dev` |
-| Um programa "não é reconhecido" | Feche o PowerShell, abra de novo e tente outra vez |
-| A primeira legenda demora | O modelo de transcrição (cerca de 480 MB) é baixado na primeira vez |
-| As cenas 3D não funcionam | Elas dependem da skill `motion-reel`, instalada à parte. Peça ao Claude para seguir sem 3D |
-| Você não sabe em que etapa está | No Claude Code, digite `/status-video meu_video` |
-| Outro erro | Copie a mensagem, cole no Claude Code e peça ajuda |
-
-## Quer saber mais?
-
-Os agentes, os comandos e a estrutura das pastas estão em [Como o estúdio funciona](vinicius_tec/recursos/documentos/como_funciona.md).
+Agentes, comandos e estrutura das pastas: [Como o estúdio funciona](vinicius_tec/recursos/documentos/como_funciona.md).
 
 ## Licença
 

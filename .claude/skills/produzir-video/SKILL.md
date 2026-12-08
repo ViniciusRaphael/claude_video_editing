@@ -7,7 +7,7 @@ model: sonnet
 
 Produza o vídeo `$ARGUMENTS` (pasta `vinicius_tec/$ARGUMENTS/`) pelo pipeline de `vinicius_tec/recursos/documentos/orquestracao.md` (**leia primeiro**: papel, modelos, paralelismo, painel, custo). Os `padroes/` citados ficam na mesma pasta; abra cada um só na etapa que o usa. Armadilhas: `padroes/12_armadilhas_ja_resolvidas.md`. Receita visual: `padroes/18_receita_aprovada_modelo8.md`. Comandos: `padroes/04_fluxo_em_ordem_de_etapas.md`; opções dos scripts: `padroes/22_uso_dos_scripts.md` (não leia o código deles).
 
-**Primeira vez neste computador:** se não existir `.venv/` ou `vinicius_tec/render/node_modules/`, rode `powershell -ExecutionPolicy Bypass -File .claude/skills/produzir-video/scripts/instalar.ps1 -Checar`, mostre o que falta e peça autorização antes de instalar (mesmo comando sem `-Checar`).
+**Primeira vez neste computador:** se não existir `.venv/` ou `vinicius_tec/render/node_modules/`, rode `powershell -ExecutionPolicy Bypass -File .claude/skills/produzir-video/scripts/instalar.ps1 -Checar`, mostre o que falta e peça autorização antes de instalar. Se faltarem programas, instale os autorizados com os comandos `winget` que o script mostrar e peça para a pessoa fechar e reabrir o Claude Code nesta pasta (o PATH só atualiza assim). Com os programas prontos, rode o mesmo comando sem `-Checar` e confirme com `-Checar` que aparece "Tudo pronto". Explique cada passo em linguagem simples.
 
 **Retomada:** se `contexto_minimo.md` tiver `## Retomada`, vá direto ao passo indicado nela. Nos pontos 🔁, encerre a sessão como manda "Troca de sessão" em `orquestracao.md`.
 
